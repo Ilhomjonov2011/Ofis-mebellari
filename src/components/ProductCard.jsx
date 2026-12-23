@@ -1,22 +1,26 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, EffectFade } from "swiper/modules";
+import { Navigation, Pagination } from "swiper/modules";
 
-const arrow =
-  "absolute top-1/2 z-10 size-9 -translate-y-1/2 cursor-pointer rounded-md bg-black text-white transition opacity-0 group-hover:opacity-100 focus:opacity-100 max-md:opacity-100";
-
-// Bir nechta rasm: silliq almashish
+// Product images slider
 function Fade({ images = [], alt }) {
   return (
     <Swiper
       nested
-      modules={[Navigation, Pagination, EffectFade]}
-      effect="fade"
-      fadeEffect={{ crossFade: true }}
-      speed={800}
+      modules={[Navigation, Pagination]}
+      effect="slide"
+      speed={250}
       loop={images.length > 1}
       grabCursor={true}
+      allowTouchMove={true}
+      simulateTouch={true}
+      threshold={3}
+      touchRatio={1.3}
+      resistance={true}
+      resistanceRatio={0.65}
       navigation={images.length > 1}
-      pagination={{ clickable: true }}
+      pagination={{
+        clickable: true,
+      }}
       className="product-fade"
     >
       {images.map((src, index) => (
@@ -24,7 +28,8 @@ function Fade({ images = [], alt }) {
           <img
             src={src}
             alt={`${alt} - ${index + 1}`}
-            className="aspect-4/3 w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            draggable="false"
+            className="aspect-4/3 w-full select-none object-cover"
           />
         </SwiperSlide>
       ))}
@@ -35,9 +40,11 @@ function Fade({ images = [], alt }) {
 export default function ProductCard({ p, add, open }) {
   return (
     <article>
+      {/* Product image */}
       <div className="group relative overflow-hidden rounded-2xl bg-[#f3f3f3]">
         <Fade images={p.images} alt={p.title} />
 
+        {/* Product labels */}
         <div className="absolute right-3 top-3 z-10 flex gap-2 text-xs font-medium">
           {p.tags.map((t) => (
             <span
@@ -58,23 +65,29 @@ export default function ProductCard({ p, add, open }) {
         </div>
       </div>
 
+      {/* Product category and ID */}
       <p className="mt-3 flex justify-between text-sm text-gray-600">
         <span>{p.cat}</span>
         <span>ID:{p.id}</span>
       </p>
 
+      {/* Product name */}
       <h3 className="mb-4 mt-1 truncate text-lg">{p.title}</h3>
 
+      {/* Country */}
       <p className="flex text-sm text-gray-600">
         Davlati
         <i className="mx-1 flex-1 border-b border-dotted" />
         {p.country}
       </p>
 
+      {/* Price */}
       <p className="my-3 text-sm">
-        Narx: <b className="text-lg font-normal">{p.price} so'm</b>
+        Narx:
+        <b className="text-lg font-normal"> {p.price} so'm</b>
       </p>
 
+      {/* Buttons */}
       <div className="flex gap-2">
         <button
           onClick={open}

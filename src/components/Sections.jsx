@@ -1,34 +1,41 @@
 import Tabs from "./Tabs";
 import { useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Scrollbar, Mousewheel } from "swiper/modules";
 import ProductCard from "./ProductCard";
 import { tabs, products } from "../data";
 
 export function Slider({ children, per = 3.5 }) {
+  const handleWheel = (event) => {
+    const slider = event.currentTarget;
+
+    // Vertikal touchpad scrollni gorizontal harakatga aylantirish
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+      const nextScroll = slider.scrollLeft + event.deltaY;
+
+      if (maxScroll > 0 && nextScroll >= 0 && nextScroll <= maxScroll) {
+        event.preventDefault();
+        slider.scrollLeft = nextScroll;
+      }
+    }
+  };
+
   return (
-    <Swiper
-      modules={[Scrollbar, Mousewheel]}
-      scrollbar={{ draggable: true }}
-      mousewheel={{
-        forceToAxis: true,
-        sensitivity: 1,
-        releaseOnEdges: true,
+    <div
+      onWheel={handleWheel}
+      className="product-scroll flex gap-6 overflow-x-auto overflow-y-hidden pb-6"
+      style={{
+        "--desktop-basis": `calc((100% - ${24 * (per - 1)}px) / ${per})`,
       }}
-      grabCursor={true}
-      spaceBetween={24}
-      speed={700}
-      slidesPerView={1}
-      breakpoints={{
-        768: { slidesPerView: 2.2 },
-        1200: { slidesPerView: per },
-      }}
-      className="pb-12!"
     >
-      {children.map((c, i) => (
-        <SwiperSlide key={c.key ?? i}>{c}</SwiperSlide>
+      {children.map((child, index) => (
+        <div
+          key={child.key ?? index}
+          className="product-scroll-item w-[85%] shrink-0 md:w-[45%]"
+        >
+          {child}
+        </div>
       ))}
-    </Swiper>
+    </div>
   );
 }
 

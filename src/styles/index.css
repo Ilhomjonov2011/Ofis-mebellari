@@ -1,12 +1,121 @@
+
 @import "tailwindcss";
-@font-face{font-family:Formular;src:url(/fonts/Formular.ttf)}
-@font-face{font-family:Formular;font-weight:500;src:url(/fonts/Formular-Medium.ttf)}
-@font-face{font-family:Formular;font-weight:700;src:url(/fonts/Formular-Bold.ttf)}
-html{font-size:clamp(13px,.92vw,17px)}
-@media (max-width:767px){html{font-size:16px}}
-@theme{--font-sans:Formular,sans-serif;--color-brand:#da0b16}
-@utility wrap{@apply mx-auto max-w-[1900px] px-4 md:px-6}
-@utility btn{@apply cursor-pointer rounded-lg px-5 py-3 text-center transition duration-300 hover:bg-gray-600 hover:text-white}
-.swiper-button-next,.swiper-button-prev{color:#fff;background:#000;width:36px;height:36px;border-radius:6px}
-.swiper-button-next::after,.swiper-button-prev::after{font-size:14px}
-.swiper-pagination-bullet-active{width:48px;border-radius:8px;background:#bbb}
+
+@font-face {
+  font-family: Formular;
+  src: url(/fonts/Formular.ttf);
+}
+
+@font-face {
+  font-family: Formular;
+  font-weight: 500;
+  src: url(/fonts/Formular-Medium.ttf);
+}
+
+@font-face {
+  font-family: Formular;
+  font-weight: 700;
+  src: url(/fonts/Formular-Bold.ttf);
+}
+
+html {
+  font-size: clamp(13px, .92vw, 17px);
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@theme {
+  --font-sans: Formular, sans-serif;
+  --color-brand: #da0b16;
+}
+
+@utility wrap {
+  @apply mx-auto max-w-[1900px] px-4 md:px-6;
+}
+
+@utility btn {
+  @apply cursor-pointer rounded-lg px-5 py-3 text-center transition duration-300 hover:bg-gray-600 hover:text-white;
+}
+
+/* Swiper navigation */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #fff;
+  background: #000;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 14px;
+}
+
+.swiper-pagination-bullet-active {
+  width: 48px;
+  border-radius: 8px;
+  background: #bbb;
+}
+
+/* PRODUCT FREE SCROLL */
+
+.product-scroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  overscroll-behavior-x: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #da0b16 #eeeeee;
+
+  cursor: grab;
+}
+
+.product-scroll:active {
+  cursor: grabbing;
+}
+
+.product-scroll-item {
+  flex: 0 0 85%;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .product-scroll-item {
+    flex-basis: 45%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-scroll-item {
+    flex-basis: var(--desktop-basis);
+  }
+}
+
+/* Scrollbar */
+.product-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.product-scroll::-webkit-scrollbar-track {
+  background: #eeeeee;
+  border-radius: 10px;
+}
+
+.product-scroll::-webkit-scrollbar-thumb {
+  background: #da0b16;
+  border-radius: 10px;
+}
+
+.product-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ae0612;
+}
