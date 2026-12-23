@@ -41,7 +41,8 @@ html {
   @apply cursor-pointer rounded-lg px-5 py-3 text-center transition duration-300 hover:bg-gray-600 hover:text-white;
 }
 
-/* Swiper navigation */
+/* SWIPER NAVIGATION */
+
 .swiper-button-next,
 .swiper-button-prev {
   color: #fff;
@@ -62,11 +63,12 @@ html {
   background: #bbb;
 }
 
-/* PRODUCT FREE SCROLL */
+/* PRODUCT HORIZONTAL FREE SCROLL */
 
 .product-scroll {
   display: flex;
   gap: 24px;
+
   overflow-x: auto;
   overflow-y: hidden;
 
@@ -83,6 +85,8 @@ html {
 .product-scroll:active {
   cursor: grabbing;
 }
+
+/* Product card width */
 
 .product-scroll-item {
   flex: 0 0 85%;
@@ -101,7 +105,8 @@ html {
   }
 }
 
-/* Scrollbar */
+/* Scrollbar design */
+
 .product-scroll::-webkit-scrollbar {
   height: 5px;
 }
@@ -118,4 +123,30 @@ html {
 
 .product-scroll::-webkit-scrollbar-thumb:hover {
   background: #ae0612;
+}
+
+/* PRODUCT IMAGE SLIDER */
+
+.product-fade {
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.product-fade .swiper-button-prev,
+.product-fade .swiper-button-next {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.product-fade:hover .swiper-button-prev,
+.product-fade:hover .swiper-button-next {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .product-fade .swiper-button-prev,
+  .product-fade .swiper-button-next {
+    opacity: 1;
+  }
 }

@@ -1,13 +1,12 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 
-// Product images slider
+// Product image slider
 function Fade({ images = [], alt }) {
   return (
     <Swiper
       nested
       modules={[Navigation, Pagination]}
-      effect="slide"
       speed={250}
       loop={images.length > 1}
       grabCursor={true}
@@ -20,6 +19,7 @@ function Fade({ images = [], alt }) {
       navigation={images.length > 1}
       pagination={{
         clickable: true,
+        enabled: images.length > 1,
       }}
       className="product-fade"
     >
@@ -40,7 +40,6 @@ function Fade({ images = [], alt }) {
 export default function ProductCard({ p, add, open }) {
   return (
     <article>
-      {/* Product image */}
       <div className="group relative overflow-hidden rounded-2xl bg-[#f3f3f3]">
         <Fade images={p.images} alt={p.title} />
 
@@ -49,11 +48,12 @@ export default function ProductCard({ p, add, open }) {
           {p.tags.map((t) => (
             <span
               key={t}
-              className={`rounded-md px-2 py-1 ${
-                t === "YANGI"
+              className={
+                "rounded-md px-2 py-1 " +
+                (t === "YANGI"
                   ? "bg-emerald-400 text-white"
-                  : "bg-white text-brand"
-              }`}
+                  : "bg-white text-brand")
+              }
             >
               {t}
             </span>
@@ -65,7 +65,7 @@ export default function ProductCard({ p, add, open }) {
         </div>
       </div>
 
-      {/* Product category and ID */}
+      {/* Category and ID */}
       <p className="mt-3 flex justify-between text-sm text-gray-600">
         <span>{p.cat}</span>
         <span>ID:{p.id}</span>
@@ -91,7 +91,7 @@ export default function ProductCard({ p, add, open }) {
       <div className="flex gap-2">
         <button
           onClick={open}
-          className="btn flex-1 bg-[#ae0612] text-sm text-white"
+          className="btn flex-1 bg-brand text-sm text-white"
         >
           Buyurtma berish
         </button>
@@ -99,7 +99,7 @@ export default function ProductCard({ p, add, open }) {
         <button
           onClick={() => add(p)}
           aria-label="Savatga qo'shish"
-          className="btn group/b border border-[#ae0612]"
+          className="btn group/b border border-brand"
         >
           <img
             src="/svg/shopping-bag.svg"
